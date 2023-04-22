@@ -274,6 +274,37 @@ container.stop({
     t: 0,
 });
 
+// $ExpectType Promise<ReadWriteStream>
+container.attach({
+    detachKeys: '',
+    hijack: false,
+    logs: false,
+    stream: false,
+    stdin: false,
+    stdout: false,
+    stderr: false,
+});
+
+container.attach(
+    {
+        detachKeys: '',
+        hijack: false,
+        logs: false,
+        stream: false,
+        stdin: false,
+        stdout: false,
+        stderr: false,
+    },
+    (err, stream) => {
+        // $ExpectType ReadWriteStream
+        stream;
+    },
+);
+
+container.stop({
+    t: 0,
+});
+
 docker.listContainers((err, containers) => {
     containers.forEach(container => {
         docker.getContainer(container.Id).stop((err, data) => {
